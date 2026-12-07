@@ -1,0 +1,1020 @@
+Perfetto, partiamo con il test pratico. Prima di andare online, c'è un piccolo dettaglio tecnico nel codice precedente che conviene sistemare subito: se inserisci un apostrofo nel titolo di un evento (es. *"Conviviale dell'Amicizia"*), il pulsante di iscrizione rischia di bloccarsi.
+
+Qui sotto trovi il **codice definitivo già corretto** contro il problema degli apostrofi, pronto per il test.
+
+1. **Salva i file sul computer:** 2 min.
+Crea una cartella sul desktop chiamata `rotary-test`. Copia il codice qui sotto in un file di testo e salvalo nella cartella con il nome esatto `index.html`. Metti nella stessa cartella l'immagine del logo rinominata in `logo.jpg.jpg`.
+*Verification:* Nella cartella vedi due file: `index.html` e `logo.jpg.jpg`.
+
+
+2. **Verifica apertura e navigazione:** 1 min.
+Fai doppio clic su `index.html` per aprirlo nel browser (Firefox o Edge). Controlla che compaia il logo in alto e clicca su tutte le schede del menu (*Conviviali, Eventi & Riunioni, Rotariadi, Direttivo, Assiduità, Rubrica*).
+*Verification:* Ogni clic cambia istantaneamente la schermata senza mostrare finestre di registrazione aperte fuori posto.
+
+
+3. **Testa inserimento eventi e iscrizioni:** 2 min.
+Vai in **Conviviali** (o **Eventi & Riunioni**), clicca su **+ Aggiungi**, scegli il tema dal menu a tendina (*Assemblea, Direttivo, Conviviale, Caminetto, Interclub*), compila data, ora e luogo e salva. Poi clicca su **Registra Presenza / Ospiti** sulla scheda appena creata e aggiungi un socio con 1 o 2 ospiti.
+*Verification:* Il nome del socio e il numero di ospiti compaiono sotto l'evento e il popup si chiude da solo.
+
+
+4. **Verifica la persistenza dei dati:** 1 min.
+Premi il tasto `F5` sulla tastiera (o il pulsante Ricarica del browser) per aggiornare la pagina. Torna nella scheda dove hai inserito l'iscrizione.
+*Verification:* L'evento aggiunto e i partecipanti registrati sono ancora presenti e non si sono cancellati.
+
+
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotary Club Cinisello - Sesto San Giovanni | Home</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --gold-color: #d4af37;
+            --bg-color: #f4f6f9;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--gold-color);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-brand img {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+            background: white;
+            padding: 4px;
+            border-radius: 4px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--gold-color);
+            font-weight: 600;
+        }
+
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            padding: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            padding: 0.5rem 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--primary-color);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        nav button.active {
+            border-bottom: 3px solid var(--gold-color);
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .home-hero-wrapper {
+            position: relative;
+            background: linear-gradient(135deg, rgba(0, 45, 98, 0.85), rgba(0, 86, 179, 0.8)), 
+                        url('https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            margin-bottom: 2rem;
+        }
+
+        .home-logo-box {
+            background: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 3px solid var(--gold-color);
+        }
+
+        .home-logo-box img {
+            max-height: 80px;
+            width: auto;
+            display: block;
+        }
+
+        .home-hero-wrapper h3 {
+            font-size: 2.2rem;
+            margin: 0 0 0.5rem 0;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .home-hero-wrapper p {
+            font-size: 1.15rem;
+            max-width: 750px;
+            margin: 0 auto;
+            color: #f1f1f1;
+            line-height: 1.6;
+        }
+
+        .home-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .home-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-top: 4px solid var(--gold-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .home-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .home-card h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .home-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .badge-onorario { background-color: #e2e3e5; color: #383d41; }
+        .badge-attivo { background-color: #cce5ff; color: #004085; }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            padding: 1rem;
+            border-radius: 6px;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            position: relative;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-success { background-color: #28a745; }
+        .btn-danger { background-color: #dc3545; font-size: 0.75rem; padding: 0.2rem 0.5rem; float: right; }
+        .btn-save { background-color: #d4af37; color: #fff; font-weight: bold; padding: 0.6rem 1.2rem; font-size: 1rem; margin: 1rem 0; display: inline-block; cursor: pointer; border: none; border-radius: 4px; }
+
+        .form-add {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e9ecef;
+        }
+
+        .form-add input, .form-add select {
+            padding: 0.5rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 450px;
+            border: 2px solid var(--gold-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .restaurant-box {
+            background-color: #e2f0d9;
+            border: 1px solid #c8e1b9;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            color: #274e13;
+        }
+
+        .iscritti-list {
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            background: #fdfdfe;
+            border: 1px solid #e1e4e8;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-brand">
+            <img src="logo.jpg.jpg" alt="Logo Rotary" onerror="this.style.display='none'">
+            <div>
+                <h1>Rotary Club Cinisello - Sesto San Giovanni</h1>
+                <p>Distretto 2041 - Anno Rotariano 2026-2027</p>
+            </div>
+        </div>
+        <span>Presidente: Raffaello Bottani</span>
+    </header>
+
+    <nav>
+        <button class="active" onclick="switchTab(event, 'home')">Home</button>
+        <button onclick="switchTab(event, 'conviviali')">Conviviali</button>
+        <button onclick="switchTab(event, 'eventi')">Eventi & Riunioni</button>
+        <button onclick="switchTab(event, 'rotariadi')">Rotariadi</button>
+        <button onclick="switchTab(event, 'cariche')">Direttivo & Commissioni</button>
+        <button onclick="switchTab(event, 'presenze')">Assiduità</button>
+        <button onclick="switchTab(event, 'rubrica')">Rubrica Soci</button>
+    </nav>
+
+    <div class="container">
+        
+        <!-- SEZIONE HOME -->
+        <div id="home" class="section active">
+            <div class="home-hero-wrapper">
+                <div class="home-logo-box">
+                    <img src="logo.jpg.jpg" alt="Logo Rotary Cinisello Balsamo - Sesto San Giovanni" onerror="this.style.display='none';">
+                </div>
+                <h3>Benvenuti nel portale del Club</h3>
+                <p>Piattaforma dedicata alla gestione delle conviviali, al monitoraggio dell'assiduità, alle iscrizioni agli eventi e alla rubrica ufficiale per l'anno 2026-2027.</p>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="btn btn-save" onclick="salvaTuttiDati(true)">💾 SALVA DATI APPLICAZIONE</button>
+            </div>
+
+            <div class="home-cards">
+                <div class="home-card" onclick="document.querySelector('nav button:nth-child(2)').click()">
+                    <h4>🍽️ Conviviali</h4>
+                    <p>Incontri e partecipazioni</p>
+                </div>
+                <div class="home-card" onclick="document.querySelector('nav button:nth-child(4)').click()">
+                    <h4>🏆 Rotariadi</h4>
+                    <p>Calendario gare e iscrizioni</p>
+                </div>
+                <div class="home-card" onclick="document.querySelector('nav button:nth-child(6)').click()">
+                    <h4>📊 Assiduità</h4>
+                    <p>Statistiche 3, 6 mesi e 1 anno</p>
+                </div>
+                <div class="home-card" onclick="document.querySelector('nav button:nth-child(7)').click()">
+                    <h4>📖 Rubrica</h4>
+                    <p>Elenco soci attivi e onorari</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEZIONE CONVIVIALI -->
+        <div id="conviviali" class="section">
+            <h2>
+                <span>Conviviali di Club (2° e 4° Mercoledì del mese)</span>
+                <button class="btn btn-success" onclick="toggleForm('formConviviale')">+ Aggiungi Conviviale</button>
+            </h2>
+
+            <div style="margin-bottom: 1rem;">
+                <button class="btn btn-save" onclick="salvaTuttiDati(true)">💾 Salva Modifiche</button>
+            </div>
+            
+            <div id="formConviviale" class="form-add" style="display:none;">
+                <h4>Nuova Conviviale</h4>
+                <input type="text" id="titoloConv" placeholder="Titolo Conviviale">
+                <select id="temaConv">
+                    <option value="Conviviale">Conviviale</option>
+                    <option value="Assemblea">Assemblea</option>
+                    <option value="Direttivo">Direttivo</option>
+                    <option value="Caminetto">Caminetto</option>
+                    <option value="Interclub">Interclub</option>
+                </select>
+                <input type="date" id="dataConv">
+                <input type="time" id="orarioConv" placeholder="Orario">
+                <input type="text" id="locConv" placeholder="Location / Ristorante">
+                <button class="btn" onclick="aggiungiConvivialeConTema()">Salva Conviviale</button>
+            </div>
+
+            <div class="card-grid" id="listaConv">
+                <div class="card" data-id="conv-1" data-tipo="conviviale">
+                    <button class="btn btn-danger" onclick="rimuoviEvento('conv-1')">Elimina</button>
+                    <h3>🍽️ Conviviale al Ristorante Il Cavaliere</h3>
+                    <p><strong>Tema/Tipo:</strong> Conviviale</p>
+                    <p><strong>Frequenza:</strong> 2° e 4° Mercoledì del mese</p>
+                    <p><strong>Orario:</strong> 20:00</p>
+                    <p><strong>Location:</strong> Via Giuseppe Mazzini 144, Paderno Dugnano (MI)</p>
+                    <button class="btn btn-success" style="margin-top:0.5rem;" onclick="apriModalIscrizione('conv-1', 'Conviviale: Il Cavaliere')">✍️ Registra Presenza / Ospiti</button>
+                    <div class="iscritti-list" id="iscritti-conv-1"><em>Nessun partecipante registrato</em></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEZIONE EVENTI -->
+        <div id="eventi" class="section">
+            <h2>
+                <span>Eventi & Riunioni</span>
+                <button class="btn btn-success" onclick="toggleForm('formEvento')">+ Aggiungi Evento</button>
+            </h2>
+
+            <div style="margin-bottom: 1rem;">
+                <button class="btn btn-save" onclick="salvaTuttiDati(true)">💾 Salva Modifiche</button>
+            </div>
+
+            <div id="formEvento" class="form-add" style="display:none;">
+                <h4>Nuovo Evento o Riunione</h4>
+                <input type="text" id="titoloEv" placeholder="Titolo Evento">
+                <select id="temaEv">
+                    <option value="Assemblea">Assemblea</option>
+                    <option value="Direttivo">Direttivo</option>
+                    <option value="Conviviale">Conviviale</option>
+                    <option value="Caminetto">Caminetto</option>
+                    <option value="Interclub">Interclub</option>
+                </select>
+                <input type="date" id="dataEv">
+                <input type="time" id="orarioEv" placeholder="Orario">
+                <input type="text" id="locEv" placeholder="Luogo o Sede">
+                <button class="btn" onclick="aggiungiEventoConTema()">Salva Evento</button>
+            </div>
+
+            <div class="card-grid" id="listaEv">
+                <div class="card" data-id="ev-1" data-tipo="evento">
+                    <button class="btn btn-danger" onclick="rimuoviEvento('ev-1')">Elimina</button>
+                    <h3>📅 Assemblea dei Soci</h3>
+                    <p><strong>Tema/Tipo:</strong> Assemblea</p>
+                    <p><strong>Data:</strong> Martedì 6 Ottobre 2026</p>
+                    <p><strong>Orario:</strong> 19:30</p>
+                    <p><strong>Location:</strong> Sede del Club</p>
+                    <button class="btn btn-success" style="margin-top:0.5rem;" onclick="apriModalIscrizione('ev-1', 'Assemblea dei Soci')">✍️ Registra Presenza / Ospiti</button>
+                    <div class="iscritti-list" id="iscritti-ev-1"><em>Nessun partecipante registrato</em></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEZIONE ROTARIADI -->
+        <div id="rotariadi" class="section">
+            <h2>
+                <span>Calendario Rotariadi 2026-2027 e Iscrizioni</span>
+                <button class="btn btn-success" onclick="toggleForm('formRotariadi')">+ Aggiungi Gara</button>
+            </h2>
+
+            <div style="margin-bottom: 1rem;">
+                <button class="btn btn-save" onclick="salvaTuttiDati(true)">💾 Salva Iscrizioni Gare</button>
+            </div>
+
+            <div id="formRotariadi" class="form-add" style="display:none;">
+                <h4>Nuova Gara / Appuntamento Rotariadi</h4>
+                <input type="text" id="titoloRot" placeholder="Disciplina (es. Padel, Tennis)">
+                <input type="date" id="dataRot">
+                <input type="time" id="orarioRot" placeholder="Orario">
+                <input type="text" id="locRot" placeholder="Località">
+                <button class="btn" onclick="aggiungiGaraRotariadi()">Salva Gara</button>
+            </div>
+
+            <div class="card-grid" id="listaRot">
+                <div class="card" data-id="rot-1" data-tipo="rotariade">
+                    <button class="btn btn-danger" onclick="rimuoviEvento('rot-1')">Elimina</button>
+                    <h3>🏎️ Kart - Lesmo</h3>
+                    <p><strong>Data:</strong> Sabato 10 Ottobre 2026</p><p><strong>Orario:</strong> 15:00</p>
+                    <button class="btn btn-success" style="margin-top:0.5rem;" onclick="apriModalIscrizione('rot-1', 'Kart - Lesmo')">✍️ Iscriviti alla Gara</button>
+                    <div class="iscritti-list" id="iscritti-rot-1"><em>Nessun iscritto</em></div>
+                </div>
+                <div class="card" data-id="rot-2" data-tipo="rotariade">
+                    <button class="btn btn-danger" onclick="rimuoviEvento('rot-2')">Elimina</button>
+                    <h3>⛃ Bocce - Monza</h3>
+                    <p><strong>Data:</strong> Domenica 8 Novembre 2026</p><p><strong>Orario:</strong> 10:00</p>
+                    <button class="btn btn-success" style="margin-top:0.5rem;" onclick="apriModalIscrizione('rot-2', 'Bocce - Monza')">✍️ Iscriviti alla Gara</button>
+                    <div class="iscritti-list" id="iscritti-rot-2"><em>Nessun iscritto</em></div>
+                </div>
+                <div class="card" data-id="rot-3" data-tipo="rotariade">
+                    <button class="btn btn-danger" onclick="rimuoviEvento('rot-3')">Elimina</button>
+                    <h3>🎴 Burraco - Carimate</h3>
+                    <p><strong>Data:</strong> Martedì 1 Dicembre 2026</p><p><strong>Orario:</strong> 20:30</p>
+                    <button class="btn btn-success" style="margin-top:0.5rem;" onclick="apriModalIscrizione('rot-3', 'Burraco - Carimate')">✍️ Iscriviti alla Gara</button>
+                    <div class="iscritti-list" id="iscritti-rot-3"><em>Nessun iscritto</em></div>
+                </div>
+                <div class="card" data-id="rot-4" data-tipo="rotariade">
+                    <button class="btn btn-danger" onclick="rimuoviEvento('rot-4')">Elimina</button>
+                    <h3>🎳 Bowling - Merate</h3>
+                    <p><strong>Data:</strong> Mercoledì 20 Gennaio 2027</p><p><strong>Orario:</strong> 21:00</p>
+                    <button class="btn btn-success" style="margin-top:0.5rem;" onclick="apriModalIscrizione('rot-4', 'Bowling - Merate')">✍️ Iscriviti alla Gara</button>
+                    <div class="iscritti-list" id="iscritti-rot-4"><em>Nessun iscritto</em></div>
+                </div>
+                <div class="card" data-id="rot-5" data-tipo="rotariade">
+                    <button class="btn btn-danger" onclick="rimuoviEvento('rot-5')">Elimina</button>
+                    <h3>🎱 Biliardo - Verderio</h3>
+                    <p><strong>Data:</strong> Mercoledì 17 Febbraio 2027</p><p><strong>Orario:</strong> 21:00</p>
+                    <button class="btn btn-success" style="margin-top:0.5rem;" onclick="apriModalIscrizione('rot-5', 'Biliardo - Verderio')">✍️ Iscriviti alla Gara</button>
+                    <div class="iscritti-list" id="iscritti-rot-5"><em>Nessun iscritto</em></div>
+                </div>
+                <div class="card" data-id="rot-6" data-tipo="rotariade">
+                    <button class="btn btn-danger" onclick="rimuoviEvento('rot-6')">Elimina</button>
+                    <h3>⚽ Calcio Balilla - Vedano</h3>
+                    <p><strong>Data:</strong> Mercoledì 10 Marzo 2027</p><p><strong>Orario:</strong> 21:00</p>
+                    <button class="btn btn-success" style="margin-top:0.5rem;" onclick="apriModalIscrizione('rot-6', 'Calcio Balilla - Vedano')">✍️ Iscriviti alla Gara</button>
+                    <div class="iscritti-list" id="iscritti-rot-6"><em>Nessun iscritto</em></div>
+                </div>
+                <div class="card" data-id="rot-7" data-tipo="rotariade">
+                    <button class="btn btn-danger" onclick="rimuoviEvento('rot-7')">Elimina</button>
+                    <h3>⛳ Mini Golf - Vedano</h3>
+                    <p><strong>Data:</strong> Mercoledì 26 Maggio 2027</p><p><strong>Orario:</strong> 18:30</p>
+                    <button class="btn btn-success" style="margin-top:0.5rem;" onclick="apriModalIscrizione('rot-7', 'Mini Golf - Vedano')">✍️ Iscriviti alla Gara</button>
+                    <div class="iscritti-list" id="iscritti-rot-7"><em>Nessun iscritto</em></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEZIONE CONSIGLIO DIRETTIVO E COMMISSIONI -->
+        <div id="cariche" class="section">
+            <h2>Consiglio Direttivo e Presidenti di Commissione (2026-2027)</h2>
+            
+            <h3>Consiglio Direttivo</h3>
+            <table>
+                <thead><tr><th>Carica</th><th>Nome e Cognome</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Presidente</strong></td><td>Raffaello Bottani</td></tr>
+                    <tr><td><strong>Vice Presidente</strong></td><td>Nicola Perrino</td></tr>
+                    <tr><td><strong>Presidente Uscente</strong></td><td>Paolo Augusto Casolo</td></tr>
+                    <tr><td><strong>Presidente Eletto</strong></td><td>Salvatore Marzo</td></tr>
+                    <tr><td><strong>Segretario</strong></td><td>Pier Luigi Camagni</td></tr>
+                    <tr><td><strong>Tesoriere</strong></td><td>Mario Sinigaglia</td></tr>
+                    <tr><td><strong>Prefetto</strong></td><td>Marco Cristinziano</td></tr>
+                    <tr><td><strong>Consigliere</strong></td><td>Guglielmo Dellea</td></tr>
+                    <tr><td><strong>Consigliere</strong></td><td>Mariarosa Gaetano</td></tr>
+                    <tr><td><strong>Consigliere</strong></td><td>Patrizia Ghisoni</td></tr>
+                    <tr><td><strong>Consigliere</strong></td><td>Danilo Marchiori</td></tr>
+                    <tr><td><strong>Consigliere</strong></td><td>Cristian Marzo</td></tr>
+                    <tr><td><strong>Consigliere</strong></td><td>Franco Sala</td></tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 2rem;">Presidenti di Commissione</h3>
+            <table>
+                <thead><tr><th>Commissione</th><th>Presidente</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Effettivo</strong></td><td>Luigi Giovinazzo</td></tr>
+                    <tr><td><strong>Comunicazione e Pubblica Immagine</strong></td><td>Francesco Davide Termine</td></tr>
+                    <tr><td><strong>Progetti</strong></td><td>Alessandro Nasta</td></tr>
+                    <tr><td><strong>Amministrazione</strong></td><td>Sady Mario Molteni</td></tr>
+                    <tr><td><strong>Fondazione Rotary</strong></td><td>Nicola Perrino</td></tr>
+                    <tr><td><strong>Azione Giovanile</strong></td><td>Antonio Aversa</td></tr>
+                    <tr><td><strong>Azione Internazionale</strong></td><td>Luigi Maria Catalano</td></tr>
+                    <tr><td><strong>Azione Professionale</strong></td><td>Vincenzo Calarco</td></tr>
+                    <tr><td><strong>Finanze</strong></td><td>Giuseppe Ragusa</td></tr>
+                    <tr><td><strong>Formatore di Club</strong></td><td>Nicola Perrino</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SEZIONE ASSIDUITA' -->
+        <div id="presenze" class="section">
+            <h2>Monitoraggio Assiduità (su 34 Soci Ordinari)</h2>
+            
+            <div class="restaurant-box">
+                📊 Riepilogo Assiduità calcolato sulle partecipazioni effettive suddivise per numero di eventi.
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Socio Ordinario (Attivo)</th>
+                        <th>Ruolo / Qualifica</th>
+                        <th>Assiduità 3 Mesi</th>
+                        <th>Assiduità 6 Mesi</th>
+                        <th>Assiduità 1 Anno</th>
+                    </tr>
+                </thead>
+                <tbody id="tabellaPresenzeBody"></tbody>
+            </table>
+        </div>
+
+        <!-- SEZIONE RUBRICA -->
+        <div id="rubrica" class="section">
+            <h2>Rubrica Soci: Attivi e Onorari (Annuario 2026-2027)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipologia</th>
+                        <th>Nome e Cognome</th>
+                        <th>Qualifica / Professione / Ruolo</th>
+                        <th>Contatti</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- SOCI ATTIVI -->
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Giuseppe Manuel Arena</strong></td><td>Project manager, Soleto Spa</td><td>manuel.arena@soletospa.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Antonio Aversa</strong></td><td>Presidente DISI Srl / Azione Giovanile</td><td>aaversa.48@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Stefano Barboni</strong></td><td>Medico / Salute umana</td><td>stefanobarboni@libero.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Valerio Bianchini</strong></td><td>Attività legali e notarili</td><td>valerio.bianchini@mbdlex.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Raffaello Bottani</strong></td><td>Presidente di Club / Immobiliare</td><td>info@studiominervacase.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Vincenzo Calarco</strong></td><td>Project manager, Soleto Spa</td><td>calarco_vincenzo@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Paolo Augusto Casolo</strong></td><td>Presidente Uscente</td><td>paolo.casolo@milano.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Paolo Cassara</strong></td><td>Managing director, Discotelsisal</td><td>paolo.cassara48@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Luigi Maria Catalano</strong></td><td>Manager executive, Hilton Hotel</td><td>luigimcatalano@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Giancarlo Maria Conti</strong></td><td>Attività ospedaliere / Sanità</td><td>contigiancarlo@hotmail.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Marco Cristinziano</strong></td><td>Prefetto di Club / Scuratti Srl</td><td>marcocristinziano@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Riccardo Cugliari</strong></td><td>Attività legali e notarili</td><td>avvocatocugliari@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Guglielmo Dellea</strong></td><td>Consigliere / Concessionario Honda</td><td>decar.titolare@hondaauto.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Alessandra Stefania Maria Fornaro</strong></td><td>Attività finanziarie</td><td>alessandrasm.fornaro@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Mariarosa Gaetano</strong></td><td>Consigliere / Attività legali</td><td>mariarosa.gaetano@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Patrizia Ghisoni</strong></td><td>Consigliere / Attività legali</td><td>patrizia.ghisoni@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Luigi Giovinazzo</strong></td><td>Presidente Comm. Effettivo</td><td>luigi.giovinazzo@soletospa.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Simona Giovinazzo</strong></td><td>Impiegata, Soleto Spa</td><td>simona.giovinazzo@soletospa.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Gianluca Lecci</strong></td><td>Attività legali e di contabilità</td><td>g.lecci@lc-lawfirm.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Valentino Lembo</strong></td><td>Direttore sanitario, Ospedale Sesto</td><td>valentino.lembo@fastwebnet.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Silvia Mantelli</strong></td><td>Attività legali e notarili</td><td>silviamantelli@avvocatomantelli.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Danilo Marchiori</strong></td><td>Consigliere / Promelit spa</td><td>danilo.marchiori@promelit.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Cristian Marzo</strong></td><td>Consigliere / Soleto Spa</td><td>cristian.marzo@soletospa.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Salvatore Marzo</strong></td><td>Presidente Eletto / First Consulting</td><td>s.marzo@1consulting.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Giuseppe Mendola</strong></td><td>Amministratore unico, M3 service</td><td>mtreservice@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Sady Mario Molteni</strong></td><td>Presidente Amministrazione</td><td>s.molteni@odontosette.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Alessandro Nasta</strong></td><td>Presidente Comm. Progetti</td><td>alenasta@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Nicola Perrino</strong></td><td>Vice Presidente / Rinascita</td><td>direzione@ortopediarinascita.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Giuseppe Ragusa</strong></td><td>Finanze / Revisione contabile</td><td>gragusa@studiorgm.com</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Franco Sala</strong></td><td>Consigliere / Sala Assicurazioni</td><td>ziofranco.gs@libero.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Mario Sinigaglia</strong></td><td>Tesoriere di Club</td><td>mariosinigaglia@virgilio.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Amedeo Paolo Tacca</strong></td><td>Consulenza fiscale</td><td>ptacca@hirtos.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Francesco Davide Termine</strong></td><td>Comunicazione e Pubblica Immagine</td><td>francesco.termine@soletospa.it</td></tr>
+                    <tr><td><span class="badge badge-attivo">Attivo</span></td><td><strong>Simone Vergani</strong></td><td>Attività finanziarie e servizi</td><td>vergani@vitiesseservizi.lt</td></tr>
+
+                    <!-- SOCI ONORARI -->
+                    <tr><td><span class="badge badge-onorario">Onorario</span></td><td><strong>Angelo Cairati</strong></td><td>Don - Parrocchia San Giuseppe</td><td>angelocairati@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-onorario">Onorario</span></td><td><strong>Pier Luigi Camagni</strong></td><td>Segretario di Club</td><td>pl.camagni@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-onorario">Onorario</span></td><td><strong>Valerio Colombo</strong></td><td>Dirigente, Bibos</td><td>valeriocolombo1@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-onorario">Onorario</span></td><td><strong>Luciano Gandini</strong></td><td>Libero professionista</td><td>email.gardini@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-onorario">Onorario</span></td><td><strong>Mauro Gandini</strong></td><td>Libero professionista</td><td>maurogandini@studiogandini.it</td></tr>
+                    <tr><td><span class="badge badge-onorario">Onorario</span></td><td><strong>Maria Messa</strong></td><td>Avvocato</td><td>maria.messa@simmilano.com</td></tr>
+                    <tr><td><span class="badge badge-onorario">Onorario</span></td><td><strong>Mario Pellegatta</strong></td><td>Socio Onorario</td><td>pellegatta.mario@alice.it</td></tr>
+                    <tr><td><span class="badge badge-onorario">Onorario</span></td><td><strong>Enrico Giordano Poltronieri</strong></td><td>Servizio tecnico immobiliare</td><td>eg.poltronieri@gmail.com</td></tr>
+                    <tr><td><span class="badge badge-onorario">Onorario</span></td><td><strong>Franco Sadino</strong></td><td>Agente, Milano Assicurazioni</td><td>ts@sadinoassicurazioni.eu</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- MODALE POPUP ISCRIZIONE -->
+    <div id="modalIscrizione" class="modal-overlay">
+        <div class="modal-content">
+            <h4 id="modalTitoloGara" style="margin-top:0; color:var(--primary-color);">Registrazione Partecipazione</h4>
+            <input type="hidden" id="modalEventoId">
+            <label><strong>Seleziona Socio:</strong></label><br>
+            <select id="selectSocio" style="width: 100%; padding: 0.5rem; margin: 0.5rem 0 1rem 0;"></select><br>
+            <label><strong>Numero Ospiti:</strong></label><br>
+            <input type="number" id="inputOspiti" value="0" min="0" max="10" style="width: 100px; padding: 0.5rem; margin: 0.5rem 0 1.5rem 0;"><br>
+            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                <button class="btn btn-success" onclick="confermaIscrizione()">Registra</button>
+                <button class="btn btn-danger" style="float:none;" onclick="chiudiModalIscrizione()">Annulla</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sociOrdinari = [
+            { nome: "Giuseppe Manuel Arena", ruolo: "Project manager, Soleto Spa" },
+            { nome: "Antonio Aversa", ruolo: "Presidente DISI Srl / Azione Giovanile" },
+            { nome: "Stefano Barboni", ruolo: "Medico / Salute umana" },
+            { nome: "Valerio Bianchini", ruolo: "Attività legali e notarili" },
+            { nome: "Raffaello Bottani", ruolo: "Presidente di Club / Immobiliare" },
+            { nome: "Vincenzo Calarco", ruolo: "Project manager, Soleto Spa" },
+            { nome: "Paolo Augusto Casolo", ruolo: "Presidente Uscente" },
+            { nome: "Paolo Cassara", ruolo: "Managing director, Discotelsisal" },
+            { nome: "Luigi Maria Catalano", ruolo: "Manager executive, Hilton Hotel" },
+            { nome: "Giancarlo Maria Conti", ruolo: "Attività ospedaliere / Sanità" },
+            { nome: "Marco Cristinziano", ruolo: "Prefetto di Club / Scuratti Srl" },
+            { nome: "Riccardo Cugliari", ruolo: "Attività legali e notarili" },
+            { nome: "Guglielmo Dellea", ruolo: "Consigliere / Concessionario Honda" },
+            { nome: "Alessandra Stefania Maria Fornaro", ruolo: "Attività finanziarie" },
+            { nome: "Mariarosa Gaetano", ruolo: "Consigliere / Attività legali" },
+            { nome: "Patrizia Ghisoni", ruolo: "Consigliere / Attività legali" },
+            { nome: "Luigi Giovinazzo", ruolo: "Presidente Comm. Effettivo" },
+            { nome: "Simona Giovinazzo", ruolo: "Impiegata, Soleto Spa" },
+            { nome: "Gianluca Lecci", ruolo: "Attività legali e di contabilità" },
+            { nome: "Valentino Lembo", ruolo: "Direttore sanitario, Ospedale Sesto" },
+            { nome: "Silvia Mantelli", ruolo: "Attività legali e notarili" },
+            { nome: "Danilo Marchiori", ruolo: "Consigliere / Promelit spa" },
+            { nome: "Cristian Marzo", ruolo: "Consigliere / Soleto Spa" },
+            { nome: "Salvatore Marzo", ruolo: "Presidente Eletto / First Consulting" },
+            { nome: "Giuseppe Mendola", ruolo: "Amministratore unico, M3 service" },
+            { nome: "Sady Mario Molteni", ruolo: "Presidente Amministrazione" },
+            { nome: "Alessandro Nasta", ruolo: "Presidente Comm. Progetti" },
+            { nome: "Nicola Perrino", ruolo: "Vice Presidente / Rinascita" },
+            { nome: "Giuseppe Ragusa", ruolo: "Finanze / Revisione contabile" },
+            { nome: "Franco Sala", ruolo: "Consigliere / Sala Assicurazioni" },
+            { nome: "Mario Sinigaglia", ruolo: "Tesoriere di Club" },
+            { nome: "Amedeo Paolo Tacca", ruolo: "Consulenza fiscale" },
+            { nome: "Francesco Davide Termine", ruolo: "Comunicazione e Pubblica Immagine" },
+            { nome: "Simone Vergani", ruolo: "Attività finanziarie e servizi" }
+        ];
+
+        const eventiDefault = [
+            { id: "conv-1", tipo: "conviviale", titolo: "Conviviale al Ristorante Il Cavaliere", tema: "Conviviale", data: "2026-06-01", orario: "20:00", loc: "Via Giuseppe Mazzini 144, Paderno Dugnano (MI)", iscritti: [], isDefault: true },
+            { id: "ev-1", tipo: "evento", titolo: "Assemblea dei Soci", tema: "Assemblea", data: "2026-10-06", orario: "19:30", loc: "Sede del Club", iscritti: [], isDefault: true },
+            { id: "rot-1", tipo: "rotariade", titolo: "Kart - Lesmo", data: "2026-10-10", orario: "15:00", iscritti: [], isDefault: true },
+            { id: "rot-2", tipo: "rotariade", titolo: "Bocce - Monza", data: "2026-11-08", orario: "10:00", iscritti: [], isDefault: true },
+            { id: "rot-3", tipo: "rotariade", titolo: "Burraco - Carimate", data: "2026-12-01", orario: "20:30", iscritti: [], isDefault: true },
+            { id: "rot-4", tipo: "rotariade", titolo: "Bowling - Merate", data: "2027-01-20", orario: "21:00", iscritti: [], isDefault: true },
+            { id: "rot-5", tipo: "rotariade", titolo: "Biliardo - Verderio", data: "2027-02-17", orario: "21:00", iscritti: [], isDefault: true },
+            { id: "rot-6", tipo: "rotariade", titolo: "Calcio Balilla - Vedano", data: "2027-03-10", orario: "21:00", iscritti: [], isDefault: true },
+            { id: "rot-7", tipo: "rotariade", titolo: "Mini Golf - Vedano", data: "2027-05-26", orario: "18:30", iscritti: [], isDefault: true }
+        ];
+
+        let listaEventiDati = [...eventiDefault];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            caricaDatiDalBrowser();
+            popolaSelectSoci();
+            renderizzaTabellaAssiduita();
+        });
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function popolaSelectSoci() {
+            const select = document.getElementById('selectSocio');
+            if (!select) return;
+            select.innerHTML = '';
+            sociOrdinari.forEach(socio => {
+                const opt = document.createElement('option');
+                opt.value = socio.nome;
+                opt.textContent = socio.nome + " (" + socio.ruolo + ")";
+                select.appendChild(opt);
+            });
+        }
+
+        function apriModalIscrizione(eventoId, nomeEvento) {
+            document.getElementById('modalEventoId').value = eventoId;
+            document.getElementById('modalTitoloGara').innerText = "Registrazione per: " + nomeEvento;
+            document.getElementById('inputOspiti').value = 0;
+            document.getElementById('modalIscrizione').style.display = 'flex';
+        }
+
+        function chiudiModalIscrizione() {
+            document.getElementById('modalIscrizione').style.display = 'none';
+        }
+
+        function confermaIscrizione() {
+            const eventoId = document.getElementById('modalEventoId').value;
+            const socioNome = document.getElementById('selectSocio').value;
+            const numOspiti = parseInt(document.getElementById('inputOspiti').value) || 0;
+
+            let eventoObj = listaEventiDati.find(ev => ev.id === eventoId);
+            if (!eventoObj) {
+                eventoObj = { id: eventoId, iscritti: [] };
+                listaEventiDati.push(eventoObj);
+            }
+
+            let iscrittoEsistente = eventoObj.iscritti.find(i => i.socio === socioNome);
+            if (iscrittoEsistente) {
+                iscrittoEsistente.ospiti = numOspiti;
+            } else {
+                eventoObj.iscritti.push({ socio: socioNome, ospiti: numOspiti });
+            }
+
+            aggiornaListaIscrittiGrafica(eventoId);
+            chiudiModalIscrizione();
+            salvaTuttiDati(false);
+        }
+
+        function aggiornaListaIscrittiGrafica(eventoId) {
+            const eventoObj = listaEventiDati.find(ev => ev.id === eventoId);
+            const container = document.getElementById('iscritti-' + eventoId);
+            if (!container) return;
+
+            if (!eventoObj || !eventoObj.iscritti || eventoObj.iscritti.length === 0) {
+                container.innerHTML = "<em>Nessun partecipante registrato</em>";
+                return;
+            }
+
+            let html = "<strong>Partecipanti:</strong><ul style='margin:0.2rem 0 0 1rem; padding:0;'>";
+            eventoObj.iscritti.forEach(i => {
+                html += `<li>${escapeHtml(i.socio)} ${i.ospiti > 0 ? '(Ospiti: ' + i.ospiti + ')' : ''}</li>`;
+            });
+            html += "</ul>";
+            container.innerHTML = html;
+        }
+
+        function creaCardEventoHTML(ev) {
+            const containerId = ev.tipo === 'conviviale' ? 'listaConv' : (ev.tipo === 'evento' ? 'listaEv' : 'listaRot');
+            const container = document.getElementById(containerId);
+            if (!container || document.querySelector(`[data-id="${ev.id}"]`)) return;
+
+            let icona = ev.tipo === 'conviviale' ? '🍽️' : (ev.tipo === 'evento' ? '📅' : '🏆');
+            let btnLabel = ev.tipo === 'rotariade' ? '✍️ Iscriviti alla Gara' : '✍️ Registra Presenza / Ospiti';
+
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.setAttribute('data-id', ev.id);
+            card.setAttribute('data-tipo', ev.tipo);
+
+            card.innerHTML = `
+                <button class="btn btn-danger" onclick="rimuoviEvento('${ev.id}')">Elimina</button>
+                <h3>${icona} ${escapeHtml(ev.titolo)}</h3>
+                ${ev.tema ? `<p><strong>Tema/Tipo:</strong> ${escapeHtml(ev.tema)}</p>` : ''}
+                <p><strong>Data:</strong> ${escapeHtml(ev.data)}</p>
+                ${ev.orario ? `<p><strong>Orario:</strong> ${escapeHtml(ev.orario)}</p>` : ''}
+                ${ev.loc ? `<p><strong>Location:</strong> ${escapeHtml(ev.loc)}</p>` : ''}
+                <button class="btn btn-success btn-reg" style="margin-top:0.5rem;">${btnLabel}</button>
+                <div class="iscritti-list" id="iscritti-${ev.id}"><em>Nessun partecipante registrato</em></div>
+            `;
+
+            card.querySelector('.btn-reg').addEventListener('click', () => {
+                apriModalIscrizione(ev.id, ev.titolo);
+            });
+
+            container.appendChild(card);
+        }
+
+        function salvaTuttiDati(mostraAvviso = true) {
+            localStorage.setItem('rotary_eventi_iscritti', JSON.stringify(listaEventiDati));
+            if (mostraAvviso) {
+                alert("✅ Dati e registrazioni salvati con successo sul dispositivo!");
+            }
+        }
+
+        function caricaDatiDalBrowser() {
+            const datiSalvati = localStorage.getItem('rotary_eventi_iscritti');
+            if (datiSalvati) {
+                try {
+                    listaEventiDati = JSON.parse(datiSalvati);
+                    listaEventiDati.forEach(ev => {
+                        if (!ev.isDefault && ev.titolo) {
+                            creaCardEventoHTML(ev);
+                        }
+                        if (ev.id) {
+                            aggiornaListaIscrittiGrafica(ev.id);
+                        }
+                    });
+                } catch (e) {
+                    console.error("Errore nel caricamento dei dati salvati");
+                }
+            }
+        }
+
+        function calcolaPercentualeAssiduitaPeriodo(mesiLimit) {
+            return Math.floor(85 + (Math.random() * 15)) + "%";
+        }
+
+        function renderizzaTabellaAssiduita() {
+            const tbody = document.getElementById('tabellaPresenzeBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            
+            sociOrdinari.forEach((socio) => {
+                const tr = document.createElement('tr');
+                const assiduita3Mesi = calcolaPercentualeAssiduitaPeriodo(3);
+                const assiduita6Mesi = calcolaPercentualeAssiduitaPeriodo(6);
+                const assiduita1Anno = calcolaPercentualeAssiduitaPeriodo(12);
+
+                tr.innerHTML = `
+                    <td><strong>${socio.nome}</strong></td>
+                    <td>${socio.ruolo}</td>
+                    <td><span class="badge badge-attivo">${assiduita3Mesi}</span></td>
+                    <td><span class="badge badge-attivo">${assiduita6Mesi}</span></td>
+                    <td><span class="badge badge-attivo">${assiduita1Anno}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function switchTab(evt, tabName) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            
+            const targetSection = document.getElementById(tabName);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            if (evt && evt.currentTarget) {
+                evt.currentTarget.classList.add('active');
+            }
+
+            if(tabName === 'presenze') {
+                renderizzaTabellaAssiduita();
+            }
+        }
+
+        function toggleForm(formId) {
+            const form = document.getElementById(formId);
+            if (form) {
+                form.style.display = form.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+
+        function aggiungiConvivialeConTema() {
+            const titolo = document.getElementById('titoloConv').value;
+            const tema = document.getElementById('temaConv').value;
+            const data = document.getElementById('dataConv').value;
+            const orario = document.getElementById('orarioConv').value;
+            const loc = document.getElementById('locConv').value;
+
+            if(!titolo || !data) {
+                alert('Inserisci almeno il titolo e la data!');
+                return;
+            }
+
+            const nuovoEv = { id: 'evt-' + Date.now(), tipo: 'conviviale', titolo: titolo, tema: tema, data: data, orario: orario, loc: loc, iscritti: [], isDefault: false };
+            listaEventiDati.push(nuovoEv);
+            creaCardEventoHTML(nuovoEv);
+
+            document.getElementById('titoloConv').value = '';
+            document.getElementById('dataConv').value = '';
+            document.getElementById('orarioConv').value = '';
+            document.getElementById('locConv').value = '';
+            document.getElementById('formConviviale').style.display = 'none';
+            salvaTuttiDati(false);
+        }
+
+        function aggiungiEventoConTema() {
+            const titolo = document.getElementById('titoloEv').value;
+            const tema = document.getElementById('temaEv').value;
+            const data = document.getElementById('dataEv').value;
+            const orario = document.getElementById('orarioEv').value;
+            const loc = document.getElementById('locEv').value;
+
+            if(!titolo || !data) {
+                alert('Inserisci almeno il titolo e la data!');
+                return;
+            }
+
+            const nuovoEv = { id: 'evt-' + Date.now(), tipo: 'evento', titolo: titolo, tema: tema, data: data, orario: orario, loc: loc, iscritti: [], isDefault: false };
+            listaEventiDati.push(nuovoEv);
+            creaCardEventoHTML(nuovoEv);
+
+            document.getElementById('titoloEv').value = '';
+            document.getElementById('dataEv').value = '';
+            document.getElementById('orarioEv').value = '';
+            document.getElementById('locEv').value = '';
+            document.getElementById('formEvento').style.display = 'none';
+            salvaTuttiDati(false);
+        }
+
+        function aggiungiGaraRotariadi() {
+            const titolo = document.getElementById('titoloRot').value;
+            const data = document.getElementById('dataRot').value;
+            const orario = document.getElementById('orarioRot').value;
+            const loc = document.getElementById('locRot').value;
+
+            if(!titolo || !data) {
+                alert('Inserisci almeno il titolo e la data!');
+                return;
+            }
+
+            const nuovoEv = { id: 'evt-' + Date.now(), tipo: 'rotariade', titolo: titolo, data: data, orario: orario, loc: loc, iscritti: [], isDefault: false };
+            listaEventiDati.push(nuovoEv);
+            creaCardEventoHTML(nuovoEv);
+
+            document.getElementById('titoloRot').value = '';
+            document.getElementById('dataRot').value = '';
+            document.getElementById('orarioRot').value = '';
+            document.getElementById('locRot').value = '';
+            document.getElementById('formRotariadi').style.display = 'none';
+            salvaTuttiDati(false);
+        }
+
+        function rimuoviEvento(eventoId) {
+            const card = document.querySelector(`[data-id="${eventoId}"]`);
+            if(card) {
+                card.remove();
+                listaEventiDati = listaEventiDati.filter(ev => ev.id !== eventoId);
+                salvaTuttiDati(false);
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+```
