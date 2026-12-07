@@ -1016,5 +1016,20 @@ Premi il tasto `F5` sulla tastiera (o il pulsante Ricarica del browser) per aggi
 
 </body>
 </html>
+const SHEET_ID = "1u6XFKmACC3HDrn6DIHNh-F_3pNdOPhFAJJ-RueZ04gs";
+
+function doGet(e) {
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
+  const val = sheet.getRange("A1").getValue();
+  const output = val ? val : "[]";
+  return ContentService.createTextOutput(output).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
+  const dati = e.postData.contents;
+  sheet.getRange("A1").setValue(dati);
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
+}
 
 ```
